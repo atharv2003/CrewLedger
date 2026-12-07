@@ -1,0 +1,37 @@
+{
+  "today": "2026-03-10",
+  "worker": "Marcus Reed",
+  "jobs": [
+    { "code": "MR-101", "name": "Alder St. Duplex", "costCodes": [{ "code": "01-100", "name": "General Conditions" }, { "code": "03-300", "name": "Concrete" }, { "code": "06-100", "name": "Rough Carpentry" }, { "code": "22-000", "name": "Plumbing" }, { "code": "26-000", "name": "Electrical" }] },
+    { "code": "MR-102", "name": "Canyon View Clinic TI", "costCodes": [{ "code": "01-100", "name": "General Conditions" }, { "code": "09-200", "name": "Drywall" }, { "code": "26-000", "name": "Electrical" }] },
+    { "code": "MR-103", "name": "Elm Park Retaining Wall", "costCodes": [{ "code": "31-200", "name": "Earthwork" }, { "code": "03-300", "name": "Concrete" }] },
+    { "code": "MR-105", "name": "Northgate Warehouse Reroof", "costCodes": [{ "code": "01-100", "name": "General Conditions" }, { "code": "07-500", "name": "Roofing" }] }
+  ],
+  "cases": [
+    { "text": "7 to 3:30 at the duplex pouring footings, half hour lunch", "expect": { "kind": "timecard", "workDate": "2026-03-10", "start": "07:00", "end": "15:30", "breakMinutes": 30, "allocations": [["MR-101", "03-300", 8]] } },
+    { "text": "worked 6am-2:30pm on the clinic hanging drywall, 30 min break", "expect": { "kind": "timecard", "workDate": "2026-03-10", "start": "06:00", "end": "14:30", "breakMinutes": 30, "allocations": [["MR-102", "09-200", 8]] } },
+    { "text": "yesterday 7-4 with an hour lunch. 4 hrs framing at alder st then 4 hrs drywall at canyon view", "expect": { "kind": "timecard", "workDate": "2026-03-09", "start": "07:00", "end": "16:00", "breakMinutes": 60, "allocations": [["MR-101", "06-100", 4], ["MR-102", "09-200", 4]] } },
+    { "text": "night pour at elm park, 10pm to 6:30am, 30 min break", "expect": { "kind": "timecard", "workDate": "2026-03-10", "start": "22:00", "end": "06:30", "breakMinutes": 30, "allocations": [["MR-103", "03-300", 8]] } },
+    { "text": "Roofing at Northgate 6:30-3, took 30", "expect": { "kind": "timecard", "workDate": "2026-03-10", "start": "06:30", "end": "15:00", "breakMinutes": 30, "allocations": [["MR-105", "07-500", 8]] } },
+    { "text": "monday 7am to 3:30pm duplex electrical rough-in, lunch 30m", "expect": { "kind": "timecard", "workDate": "2026-03-09", "start": "07:00", "end": "15:30", "breakMinutes": 30, "allocations": [["MR-101", "26-000", 8]] } },
+    { "text": "excavating behind the retaining wall 7:00-11:00 no break", "expect": { "kind": "timecard", "workDate": "2026-03-10", "start": "07:00", "end": "11:00", "breakMinutes": 0, "allocations": [["MR-103", "31-200", 4]] } },
+    { "text": "MR-101 plumbing 8-4:30 half hr lunch", "expect": { "kind": "timecard", "workDate": "2026-03-10", "start": "08:00", "end": "16:30", "breakMinutes": 30, "allocations": [["MR-101", "22-000", 8]] } },
+    { "text": "last friday 6 to 2:30, 30 min lunch, clinic electrical 6 hrs and site cleanup general conditions 2 hrs", "expect": { "kind": "timecard", "workDate": "2026-03-06", "start": "06:00", "end": "14:30", "breakMinutes": 30, "allocations": [["MR-102", "26-000", 6], ["MR-102", "01-100", 2]] } },
+    { "text": "worked 7-5:30 warehouse roof, 1hr lunch", "expect": { "kind": "timecard", "workDate": "2026-03-10", "start": "07:00", "end": "17:30", "breakMinutes": 60, "allocations": [["MR-105", "07-500", 9.5]] } },
+    { "text": "concrete at the duplex 7 til 1, then elm park concrete 1:30 til 4", "expect": { "kind": "timecard", "workDate": "2026-03-10", "start": "07:00", "end": "16:00", "breakMinutes": 30, "allocations": [["MR-101", "03-300", 6], ["MR-103", "03-300", 2.5]] } },
+    { "text": "sunday 3/8 framing alder 8-12 no lunch", "expect": { "kind": "timecard", "workDate": "2026-03-08", "start": "08:00", "end": "12:00", "breakMinutes": 0, "allocations": [["MR-101", "06-100", 4]] } },
+    { "text": "bought rebar ties and form oil at Desert Lumber Supply for the duplex concrete, $84.37 total", "expect": { "kind": "expense", "workDate": "2026-03-10", "expense": { "amount": 84.37, "vendor": "Desert Lumber Supply", "jobCode": "MR-101", "costCode": "03-300" } } },
+    { "text": "Valley Electric Supply receipt 212.50 wire and boxes for the clinic", "expect": { "kind": "expense", "workDate": "2026-03-10", "expense": { "amount": 212.5, "vendor": "Valley Electric Supply", "jobCode": "MR-102", "costCode": "26-000" } } },
+    { "text": "yesterday picked up roofing nails at Copper State Rentals 46.10 for northgate", "expect": { "kind": "expense", "workDate": "2026-03-09", "expense": { "amount": 46.1, "vendor": "Copper State Rentals", "jobCode": "MR-105", "costCode": "07-500" } } },
+    { "text": "Southwest Plumbing Wholesale - PEX fittings for alder st. subtotal 120.00 tax 9.60 total 129.60", "expect": { "kind": "expense", "workDate": "2026-03-10", "expense": { "amount": 129.6, "vendor": "Southwest Plumbing Wholesale", "jobCode": "MR-101", "costCode": "22-000" } } },
+    { "text": "rented a mini excavator for elm park from Copper State Rentals, $385", "expect": { "kind": "expense", "workDate": "2026-03-10", "expense": { "amount": 385, "vendor": "Copper State Rentals", "jobCode": "MR-103", "costCode": "31-200" } } },
+    { "text": "drywall screws and mud for canyon view at Desert Lumber, 67.89", "expect": { "kind": "expense", "workDate": "2026-03-10", "expense": { "amount": 67.89, "vendor": "Desert Lumber", "jobCode": "MR-102", "costCode": "09-200" } } },
+    { "text": "inspector signed off on rough plumbing at the duplex", "expect": { "kind": "update", "workDate": "2026-03-10", "updateJobCode": "MR-101" } },
+    { "text": "rain delay at northgate after 1pm, deck about 60 percent done", "expect": { "kind": "update", "workDate": "2026-03-10", "updateJobCode": "MR-105" } },
+    { "text": "clinic: waiting on drywall delivery, moved crew to punch list", "expect": { "kind": "update", "workDate": "2026-03-10", "updateJobCode": "MR-102" } },
+    { "text": "elm park wall forms are up, pour scheduled thursday", "expect": { "kind": "update", "workDate": "2026-03-10", "updateJobCode": "MR-103" } },
+    { "text": "5:30am-2pm northgate general conditions, safety meeting and site setup, 30 min break", "expect": { "kind": "timecard", "workDate": "2026-03-10", "start": "05:30", "end": "14:00", "breakMinutes": 30, "allocations": [["MR-105", "01-100", 8]] } },
+    { "text": "duplex 7-3:30 lunch 30, 5 hours framing 3 hours electrical", "expect": { "kind": "timecard", "workDate": "2026-03-10", "start": "07:00", "end": "15:30", "breakMinutes": 30, "allocations": [["MR-101", "06-100", 5], ["MR-101", "26-000", 3]] } },
+    { "text": "worked the overnight at the clinic 11pm to 7am, drywall, 30 min break", "expect": { "kind": "timecard", "workDate": "2026-03-10", "start": "23:00", "end": "07:00", "breakMinutes": 30, "allocations": [["MR-102", "09-200", 7.5]] } }
+  ]
+}

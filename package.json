@@ -1,0 +1,29 @@
+{
+  "name": "crewledger",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "api",
+    "web",
+    "mobile"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w api",
+    "dev:web": "npm run dev -w web",
+    "dev:mobile": "npm start -w mobile",
+    "seed": "npm run seed -w api",
+    "test": "npm test -w shared -w api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build -w web",
+    "start": "npm start -w api"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}
